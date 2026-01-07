@@ -5,7 +5,7 @@ import MainStackRoute from './src/Routes/MainStackRoute';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 function App() {
   return (
-    <GestureHandlerRootView>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <SafeAreaView style={styles.container}>
           <MainStackRoute />

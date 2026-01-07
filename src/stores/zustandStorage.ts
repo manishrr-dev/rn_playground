@@ -2,17 +2,49 @@ import { create } from 'zustand';
 
 interface AppState {
   // State
-  count: number;
-
+  cart: any[];
   // Actions
-  increment: () => void;
-  decrement: () => void;
+  addToCart: (value: any) => void;
+  deleteItemsFromCart: () => void;
+  quantityIncrease: (id: any) => void;
+  quantityDecrease: (id: any) => void;
 }
 
 export const useAppStore = create<AppState>(set => ({
   // Initial state
-  count: 0,
+  cart: [],
   // Actions
-  increment: () => set(state => ({ count: state.count + 1 })),
-  decrement: () => set(state => ({ count: state.count - 1 })),
+  addToCart: value =>
+    set(state => {
+      // find the value and call
+      const isValuePresent = state.cart.find(item => item.id === value.id);
+      if (isValuePresent) {
+        state.quantityIncrease(isValuePresent.id);
+      } else {
+        return { cart: [...state.cart, value] };
+      }
+    }),
+  deleteItemsFromCart: () => set(state => (state = state)),
+  quantityIncrease: id =>
+    set(state => {
+      return {
+        cart: state.cart.map(item => {
+          if (item.id === id) {
+            item.quantity += 1;
+          }
+          return item;
+        }),
+      };
+    }),
+  quantityDecrease: id =>
+    set(state => {
+      return {
+        cart: state.cart.map(item => {
+          if (item.id === id) {
+            item.quantity -= 1;
+          }
+          return item;
+        }),
+      };
+    }),
 }));
